@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safe-doc-fetch"
+version = "0.1.0"
+description = "Hardened, read-only HTTPS document text extractor for sandboxed AI agents with SSRF blocking, ZIP-bomb guards, env scrubbing, and prompt-injection delimiters."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Amir Ilyasov" }]
+keywords = ["ai-security", "llm", "ssrf", "prompt-injection", "document-extraction", "sandbox", "agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=5.0"]
+
+[project.scripts]
+safe-doc-fetch = "safe_doc_fetch.fetcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
